@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OSCE ANC & Leopold — Checklist Interaktif</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#64748b;--line:#dbe3ee;--blue:#2457c5;--blue2:#eaf0ff;--green:#137a4b;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#142c59,#2864c7);color:white;padding:28px 18px}.wrap{max-width:1050px;margin:auto;padding:0 16px}
+h1{font-size:clamp(24px,4vw,34px);margin:0 0 5px}header p{margin:0;color:#dce8ff}
+main{padding:20px 0 50px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 16px;box-shadow:0 4px 16px #1b35550a}
+h2{font-size:19px;margin:0 0 12px}.hint,.muted{color:var(--muted);font-size:13px}
+label{font-weight:650;display:block;margin-bottom:6px}input[type=text],textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 11px;font:inherit;background:white;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.scenario-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.scenario{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fbfcff;cursor:pointer}.scenario:has(input:checked){border-color:var(--blue);background:var(--blue2)}.scenario input{margin-right:7px}.case-desc{font-size:13px;color:var(--muted);margin:6px 0 0}
+.score-guide{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.guide{background:#f7f9fc;border-radius:10px;padding:9px;font-size:12px}.guide b{display:block;font-size:15px;color:var(--blue)}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;background:#eef3fb;border-radius:10px;margin:18px 0 8px}.section-head strong{font-size:15px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 2px;border-bottom:1px solid #edf1f6}.item:last-child{border-bottom:0}.item-title{font-weight:550}.item small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.ratings{display:flex;gap:5px;flex-wrap:nowrap}.ratings label{margin:0;cursor:pointer}.ratings input{position:absolute;opacity:0;pointer-events:none}.ratings span{display:inline-flex;align-items:center;justify-content:center;width:37px;height:37px;border:1px solid var(--line);border-radius:9px;background:white;font-weight:700;color:#475569}.ratings input:checked+span{background:var(--blue);border-color:var(--blue);color:white;box-shadow:0 2px 6px #2457c533}
+.result{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center}.scorebox{background:#f5f8ff;border:1px solid #dce6ff;border-radius:14px;padding:16px}.big{font-size:34px;font-weight:800;line-height:1.2}.status{font-weight:800;font-size:18px;margin-top:5px}.pass{color:var(--green)}.fail{color:var(--red)}.progress{height:12px;background:#e6ebf2;border-radius:99px;overflow:hidden;margin-top:12px}.bar{height:100%;width:0;background:var(--blue);transition:width .2s}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap}.btn{border:0;border-radius:10px;padding:10px 15px;font:inherit;font-weight:700;cursor:pointer}.primary{background:var(--blue);color:white}.secondary{background:#e9eef6;color:#24334b}.danger{background:#fff0ef;color:var(--red)}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:18px}
+@media(max-width:650px){.grid,.result{grid-template-columns:1fr}.item{grid-template-columns:1fr}.ratings{justify-content:flex-start}.score-guide{grid-template-columns:repeat(2,1fr)}}
+@media print{body{background:white}.no-print,header p,.toolbar{display:none!important}.card{box-shadow:none;break-inside:avoid}.wrap{max-width:none;padding:0}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>OSCE ANC & Pemeriksaan Leopold</h1><p>Checklist interaktif untuk latihan dan penilaian penguji</p></div></header>
+<main class="wrap">
+<section class="card">
+<h2>Identitas ujian</h2>
+<div class="grid">
+<div><label for="student">Nama peserta</label><input id="student" type="text" placeholder="Nama mahasiswa"></div>
+<div><label for="examiner">Nama penilai</label><input id="examiner" type="text" placeholder="Nama penguji/observer"></div>
+</div>
+<p class="hint">Modul ini khusus pemeriksaan ANC dan Leopold, berdasarkan Notulensi OSCE Semester 5 halaman 9–11.</p>
+</section>
+
+<section class="card">
+<h2>Skenario klinis</h2>
+<div class="scenario-list">
+<label class="scenario"><input type="radio" name="scenario" value="ANC rutin trimester III"><b>1. ANC rutin trimester III</b><p class="case-desc">Ibu hamil datang untuk pemeriksaan antenatal rutin. Data HPHT tersedia pada soal. Lakukan penentuan usia kehamilan, pemeriksaan Leopold, dan penilaian DJJ.</p></label>
+<label class="scenario"><input type="radio" name="scenario" value="Evaluasi tinggi fundus uteri"><b>2. Evaluasi pertumbuhan kehamilan</b><p class="case-desc">Ibu hamil trimester III datang untuk evaluasi tinggi fundus uteri dan bagian janin yang teraba. Lakukan pemeriksaan abdomen obstetri sesuai urutan.</p></label>
+<label class="scenario"><input type="radio" name="scenario" value="Menentukan letak dan presentasi janin"><b>3. Menentukan letak dan presentasi janin</b><p class="case-desc">Ibu hamil datang untuk mengetahui letak, bagian punggung, dan bagian terbawah janin serta apakah bagian terbawah sudah masuk PAP.</p></label>
+<label class="scenario"><input type="radio" name="scenario" value="Pemeriksaan DJJ"><b>4. Pemeriksaan denyut jantung janin</b><p class="case-desc">Ibu hamil menjalani pemeriksaan ANC. Setelah menentukan letak punggung janin, lakukan pemeriksaan DJJ menggunakan stetoskop sesuai instruksi.</p></label>
+<label class="scenario"><input type="radio" name="scenario" value="Pemeriksaan ANC lengkap"><b>5. Pemeriksaan ANC lengkap</b><p class="case-desc">Ibu hamil datang untuk pemeriksaan antenatal. Lakukan seluruh rangkaian pemeriksaan sesuai checklist dan instruksi penguji.</p></label>
+</div>
+<div style="margin-top:12px"><label for="instruction">Instruksi khusus penguji (opsional)</label><textarea id="instruction" rows="2" placeholder="Contoh: Lakukan Leopold I–IV dan tentukan DJJ."></textarea></div>
+</section>
+
+<section class="card">
+<h2>Panduan pemberian nilai</h2>
+<div class="score-guide">
+<div class="guide"><b>0 — Tidak dilakukan</b>Tidak melakukan langkah atau langkah salah/tidak aman.</div>
+<div class="guide"><b>1 — Kurang</b>Dilakukan tetapi banyak kekurangan dan/atau perlu arahan.</div>
+<div class="guide"><b>2 — Baik</b>Dilakukan dengan benar, ada kekurangan kecil.</div>
+<div class="guide"><b>3 — Sangat baik</b>Dilakukan lengkap, benar, lancar, dan mandiri.</div>
+</div>
+<p class="hint">Setiap item dinilai 0–3. Nilai maksimal dihitung otomatis sesuai jumlah item checklist.</p>
+</section>
+
+<section class="card">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="margin:0">Checklist pemeriksaan ANC & Leopold</h2><span class="muted" id="progressText">0 dinilai</span></div>
+<div id="checklist"></div>
+</section>
+
+<section class="card">
+<h2>Rekapitulasi hasil</h2>
+<div class="result">
+<div class="scorebox">
+<div class="muted">Nilai akhir</div><div class="big" id="finalScore">0,00</div>
+<div class="muted" id="fraction">Total 0</div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="status" id="status">BELUM DINILAI</div>
+<p class="hint" id="resultMessage">Isi checklist untuk melihat hasil akhir.</p>
+</div>
+<div>
+<p><b>Rumus nilai</b></p>
+<p>Nilai akhir = (Total skor yang diperoleh ÷ Skor maksimal) × 100</p>
+<p><b>KKM: 80</b></p>
+<p><span class="pass"><b>≥ 80: LULUS</b></span><br><span class="fail"><b>&lt; 80: ULANGI</b></span></p>
+<p class="hint">Item yang belum dinilai dihitung 0 pada rekap sementara. Lengkapi seluruh checklist sebelum menetapkan hasil.</p>
+</div>
+</div>
+</section>
+
+<section class="card no-print">
+<h2>Aksi</h2>
+<div class="toolbar">
+<button class="btn primary" onclick="window.print()">Cetak / Simpan PDF</button>
+<button class="btn secondary" onclick="resetScores()">Reset nilai</button>
+<button class="btn danger" onclick="resetAll()">Reset seluruh formulir</button>
+</div>
+<p class="hint">File dapat dibuka secara offline di browser.</p>
+</section>
+<footer>Checklist disusun berdasarkan Notulensi OSCE Semester 5 bagian Pemeriksaan ANC dan Leopold halaman 9–11. Skenario merupakan skenario latihan.</footer>
+</main>
+<script>
+const sections = [
+{title:"A. Sambung rasa dan informed consent",items:[
+"Mengucapkan salam dan membaca Basmallah",
+"Melakukan sambung rasa dan memperkenalkan diri",
+"Menanyakan identitas pasien",
+"Menjelaskan tujuan dan prosedur pemeriksaan",
+"Meminta persetujuan lisan (informed consent)",
+"Mampu menentukan usia kehamilan menggunakan kalender kehamilan"
+]},
+{title:"B. Persiapan pasien dan pemeriksa",items:[
+"Mempersilakan pasien berbaring dengan posisi benar, kedua kaki sedikit ditekuk/fleksi lutut",
+"Meminta pasien membuka pakaian hingga bagian perut tampak jelas",
+"Menutup paha dan kaki pasien dengan selimut",
+"Mencuci tangan sebelum tindakan sesuai prosedur WHO"
+]},
+{title:"C. Leopold I — TFU dan bagian janin di fundus",items:[
+"Memposisikan diri menghadap wajah pasien",
+"Meletakkan tangan kanan di atas simfisis dan tangan kiri di fundus serta menggunakan pita ukur untuk mengukur TFU",
+"Menyebutkan hasil pengukuran TFU dalam sentimeter",
+"Meraba bagian janin di fundus dengan menekan secara lembut dan bergantian menggunakan ujung kedua tangan",
+"Menyebutkan bagian janin yang teraba di fundus dengan benar"
+]},
+{title:"D. Leopold II — bagian samping kanan dan kiri janin",items:[
+"Memposisikan diri menghadap wajah pasien",
+"Meletakkan telapak tangan kanan pada sisi kiri dan telapak tangan kiri pada sisi kanan perut ibu",
+"Meraba bagian janin pada sisi kanan dan kiri dengan tekanan lembut secara bergantian",
+"Menyebutkan hasil pemeriksaan sisi kanan dan kiri janin dengan benar"
+]},
+{title:"E. Leopold III — bagian terbawah janin",items:[
+"Memilih dan melakukan salah satu teknik Leopold III sesuai checklist: menghadap kaki pasien dengan kedua tangan pada dinding lateral bawah perut, ATAU menghadap wajah/perut pasien dengan telapak tangan kanan di bagian bawah perut",
+"Meraba bagian terbawah janin dengan tekanan lembut",
+"Menyebutkan hasil pemeriksaan bagian terbawah janin dengan benar"
+]},
+{title:"F. Leopold IV — penurunan bagian terbawah ke PAP",items:[
+"Memposisikan diri menghadap ke kaki ibu",
+"Meletakkan ujung telapak tangan pada kedua sisi perut bagian bawah, dengan ujung jari berada di tepi simfisis",
+"Meraba kepala/bagian terbawah janin dan berusaha mempertemukan jari kedua tangan untuk menilai divergen atau konvergen",
+"Menyebutkan apakah bagian terbawah janin sudah masuk PAP atau belum dengan benar"
+]},
+{title:"G. Pemeriksaan denyut jantung janin (DJJ)",items:[
+"Menentukan letak punggung janin sebagai lokasi pemeriksaan DJJ",
+"Meletakkan stetoskop pada lokasi yang sesuai dengan punggung janin",
+"Mendengarkan DJJ selama 5 detik, jeda 5 detik, dan mengulangi penghitungan pada interval yang ditentukan (5 detik pertama, ketiga, dan kelima)",
+"Menghitung frekuensi DJJ dengan mengalikan hasil hitung sesuai instruksi notulensi (total hitungan tiga interval 5 detik × 4)",
+"Menanyakan/mengonfirmasi hasil kepada penguji dan menyebutkan frekuensi DJJ dengan benar"
+]},
+{title:"H. Penyelesaian dan profesionalisme",items:[
+"Melakukan prosedur setelah pemeriksaan dan merapikan kembali pasien",
+"Mencuci tangan setelah tindakan sesuai prosedur WHO",
+"Membaca hamdalah dan mengucapkan salam",
+"Menunjukkan profesionalisme",
+"Bersikap santun terhadap pasien/manekin",
+"Memperhatikan kenyamanan pasien/manekin",
+"Terampil melakukan keterampilan klinis"
+]}
+];
+const checklist=document.getElementById('checklist');
+let itemIndex=0;
+sections.forEach(section=>{
+ const head=document.createElement('div');head.className='section-head';
+ head.innerHTML=`<strong>${section.title}</strong><span class="muted">${section.items.length} item</span>`;
+ checklist.appendChild(head);
+ section.items.forEach(item=>{
+  const id='item'+itemIndex;
+  const row=document.createElement('div');row.className='item';
+  row.innerHTML=`<div><div class="item-title">${itemIndex+1}. ${item}</div><small>Pilih skor 0–3</small></div><div class="ratings" role="radiogroup" aria-label="Nilai ${item}">${[0,1,2,3].map(n=>`<label><input type="radio" name="${id}" value="${n}" onchange="updateResult()"><span>${n}</span></label>`).join('')}</div>`;
+  checklist.appendChild(row);itemIndex++;
+ });
+});
+const totalItems=itemIndex,maxScore=totalItems*3;
+function updateResult(){
+ let total=0,done=0;
+ for(let i=0;i<totalItems;i++){
+  const selected=document.querySelector(`input[name="item${i}"]:checked`);
+  if(selected){total+=Number(selected.value);done++;}
+ }
+ const pct=total/maxScore*100;
+ document.getElementById('progressText').textContent=`${done}/${totalItems} dinilai`;
+ document.getElementById('finalScore').textContent=pct.toFixed(2).replace('.',',');
+ document.getElementById('fraction').textContent=`Total ${total} / ${maxScore}`;
+ document.getElementById('bar').style.width=pct+'%';
+ const status=document.getElementById('status'),msg=document.getElementById('resultMessage');
+ if(done<totalItems){status.textContent='BELUM DINILAI';status.className='status';msg.textContent=`Masih ada ${totalItems-done} item belum dinilai. Nilai yang tampil masih sementara.`;}
+ else if(pct>=80){status.textContent='LULUS';status.className='status pass';msg.textContent='Nilai memenuhi KKM 80. Peserta dinyatakan lulus.';}
+ else{status.textContent='ULANGI';status.className='status fail';msg.textContent='Nilai belum mencapai KKM 80. Peserta perlu mengulangi latihan/pemeriksaan.';}
+}
+function resetScores(){document.querySelectorAll('.ratings input').forEach(x=>x.checked=false);updateResult();}
+function resetAll(){
+ resetScores();document.getElementById('student').value='';document.getElementById('examiner').value='';
+ document.getElementById('instruction').value='';
+ document.querySelectorAll('input[name="scenario"]').forEach(x=>x.checked=false);
+}
+updateResult();
+</script>
+</body>
+</html>
